@@ -6,6 +6,7 @@ option go_package = "k12_backend/api/exam/v1;v1";
 
 import "exam/v1/exam.proto";
 import "google/api/annotations.proto";
+import "google/protobuf/empty.proto";
 
 service ExamAdminService {
   // Read-only student lookup for exam audiences; never grants account administration.
@@ -24,6 +25,12 @@ service ExamAdminService {
   }
   rpc GetExamCollection(GetExamCollectionRequest) returns (ExamCollectionDetail) {
     option (google.api.http) = { get: "/v1/exam/admin/collections/{collection_id}" };
+  }
+  rpc DeleteExamCollection(GetExamCollectionRequest) returns (google.protobuf.Empty) {
+    option (google.api.http) = { delete: "/v1/exam/admin/collections/{collection_id}" };
+  }
+  rpc DeleteExamEvent(ExamEventActionRequest) returns (google.protobuf.Empty) {
+    option (google.api.http) = { delete: "/v1/exam/admin/events/{event_id}" };
   }
   rpc PublishExamCollectionResults(GetExamCollectionRequest) returns (ExamCollectionDetail) {
     option (google.api.http) = { post: "/v1/exam/admin/collections/{collection_id}/publish-results" body: "*" };
