@@ -20,6 +20,9 @@ service ExamAdminService {
   rpc UpdateExamCollection(UpsertExamCollectionRequest) returns (ExamCollectionDetail) {
     option (google.api.http) = { patch: "/v1/exam/admin/collections/{collection_id}" body: "*" };
   }
+  rpc SetExamCollectionAudience(SetExamCollectionAudienceRequest) returns (ExamCollectionDetail) {
+    option (google.api.http) = { put: "/v1/exam/admin/collections/{collection_id}/audience" body: "*" };
+  }
   rpc ListExamCollections(ListExamCollectionsRequest) returns (ListExamCollectionsResponse) {
     option (google.api.http) = { get: "/v1/exam/admin/collections" };
   }
@@ -124,6 +127,8 @@ message ExamCollection {
   int64 created_at = 4;
   int64 updated_at = 5;
   optional int64 published_at = 6;
+  ExamAdmissionMode admission_mode = 7;
+  repeated int64 source_user_ids = 8;
 }
 
 message ExamCollectionDetail {
@@ -131,6 +136,14 @@ message ExamCollectionDetail {
   repeated ExamEventAdminDetail events = 2;
   bool can_publish = 3;
   string publish_blocker = 4;
+  repeated ExamCandidateUser audience_users = 5;
+  bool audience_editable = 6;
+  string audience_edit_blocker = 7;
+}
+
+message SetExamCollectionAudienceRequest {
+  int64 collection_id = 1;
+  ExamEventAudienceInput audience = 2;
 }
 
 message UpsertExamCollectionRequest {
