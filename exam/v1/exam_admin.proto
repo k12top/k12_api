@@ -150,6 +150,7 @@ message UpsertExamCollectionRequest {
   int64 collection_id = 1;
   string title = 2;
   string description = 3;
+  ExamEventAudienceInput audience = 4;
 }
 
 message ListExamCollectionsRequest {
