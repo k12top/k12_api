@@ -260,6 +260,7 @@ message GrantResourceAccessRequest {
   string reason = 4;
   string idempotency_key = 5;
   google.protobuf.Timestamp expires_at = 6;
+  int32 desired_remaining_attempts = 7;
 }
 
 message RevokeResourceAccessRequest {
