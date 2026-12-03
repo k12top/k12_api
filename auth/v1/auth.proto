@@ -104,6 +104,7 @@ message User {
   string created_time = 7;
   string last_login_time = 8;
   string display_name = 9;
+  string owner = 10; // Casdoor organization
 }
 
 message UpdateMyProfileRequest {
@@ -142,6 +143,8 @@ message ListUsersReply {
 message UpdateUserRoleRequest {
   int64 id = 1;
   repeated string roles = 2; // 支持多个角色
+  string owner = 3; // Casdoor organization; preferred with username
+  string username = 4; // Casdoor username; preferred with owner
 }
 
 message UpdateUserRoleReply {
