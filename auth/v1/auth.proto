@@ -133,6 +133,7 @@ message ListUsersRequest {
   string keyword = 1;
   int32 page = 2;
   int32 page_size = 3;
+  string role = 4; // Exact effective role name; empty means all roles.
 }
 
 message ListUsersReply {
