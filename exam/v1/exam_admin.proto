@@ -427,6 +427,8 @@ message ListExamCatalogPapersRequest {
   int32 page = 5;
   int32 page_size = 6;
   bool published_catalog = 7;
+  // Include drafts and archived papers in the administrator catalog view.
+  bool manage_catalog = 8;
 }
 
 message ExamCatalogPaper {
@@ -455,4 +457,6 @@ message UpdateExamCatalogPaperRequest {
   optional int32 duration = 9;
   SectionDurations section_durations = 10;
   bool sort_only = 11;
+  // Update only classification and publication fields as a catalog administrator.
+  bool placement_only = 12;
 }
