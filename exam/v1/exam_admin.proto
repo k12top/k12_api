@@ -9,6 +9,9 @@ import "google/api/annotations.proto";
 import "google/protobuf/empty.proto";
 
 service ExamAdminService {
+  rpc PreviewExamCatalogPaper(GetPaperRequest) returns (GetPaperResponse) {
+    option (google.api.http) = { get: "/v1/exam/admin/papers/{paper_id}/preview" };
+  }
   rpc ListExamCatalogPapers(ListExamCatalogPapersRequest) returns (ListExamCatalogPapersResponse) {
     option (google.api.http) = { get: "/v1/exam/admin/papers" };
   }
@@ -447,4 +450,7 @@ message UpdateExamCatalogPaperRequest {
   bool catalog_hidden = 5;
   optional string subject = 6;
   optional string level = 7;
+  PaperSettings exam_settings = 8;
+  optional int32 duration = 9;
+  SectionDurations section_durations = 10;
 }
