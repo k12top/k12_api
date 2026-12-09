@@ -438,6 +438,8 @@ message ExamCatalogPaper {
   int32 sort_order = 4;
   bool catalog_hidden = 5;
   string code = 6;
+  string owner_name = 7;
+  bool owned_by_viewer = 8;
 }
 
 message ListExamCatalogPapersResponse {
@@ -459,4 +461,5 @@ message UpdateExamCatalogPaperRequest {
   bool sort_only = 11;
   // Update only classification and publication fields as a catalog administrator.
   bool placement_only = 12;
+  optional int32 placement_sort_order = 13;
 }
