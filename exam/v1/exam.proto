@@ -337,6 +337,7 @@ message PaperSummary {
   string title_i18n = 10;  // JSON: {"zh":"标题","en":"Title"}
   string desc_i18n = 11;  // JSON: {"zh":"描述","en":"Description"}
   string subject = 12;     // 科目（如：图形化、Python、C++）
+  int32 sort_order = 14;      // 列表顺序，较小值靠前
   string commerce_access_state = 13; // FREE|PURCHASE_REQUIRED|PENDING|ACTIVE|ROLE_BYPASS|DENIED
 }
 
@@ -437,6 +438,7 @@ message GroupSubQuestion {
   double score = 4;                    // 该子题分值
   int32 order_in_group = 5;           // 在题组中的顺序
   string group_type = 6;              // 题型大类: read, writing, listening（与所属题组一致，便于聚合）
+  bool is_example = 7;                // 只读例题，不参与作答和评分
 }
 
 // ========== 考试会话相关 ==========
