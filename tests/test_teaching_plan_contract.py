@@ -555,6 +555,14 @@ class TeachingPlanContractTest(unittest.TestCase):
         self.assertEqual(3, values.get("STUDENT_LESSON_STATUS_IN_PROGRESS"))
         self.assertEqual(4, values.get("STUDENT_LESSON_STATUS_COMPLETED"))
 
+    def test_url_resource_appends_enum_without_renumbering_existing_types(self):
+        enum = re.search(r"(?s)enum PlanResourceType\s*\{(.*?)\n\}", self.source).group(1)
+        values = dict((name, int(value)) for name, value in re.findall(r"(PLAN_RESOURCE_TYPE_\w+)\s*=\s*(\d+)", enum))
+        self.assertEqual({"PLAN_RESOURCE_TYPE_UNSPECIFIED": 0, "PLAN_RESOURCE_TYPE_COURSE": 1,
+                          "PLAN_RESOURCE_TYPE_COURSEWARE": 2, "PLAN_RESOURCE_TYPE_EXAM": 3,
+                          "PLAN_RESOURCE_TYPE_LIVE": 4, "PLAN_RESOURCE_TYPE_SECTION": 5,
+                          "PLAN_RESOURCE_TYPE_URL": 6}, values)
+
 
 if __name__ == "__main__":
     unittest.main()
