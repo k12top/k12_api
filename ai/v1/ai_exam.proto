@@ -13,6 +13,11 @@ service AIExamService {
   rpc GradeAnswer(GradeAnswerRequest) returns (GradeAnswerResponse);
 }
 
+message GradeImage {
+  bytes data = 1;
+  string mime_type = 2;
+}
+
 // 自动评分请求
 message GradeAnswerRequest {
   string question = 1;          // 考试题目内容
@@ -25,6 +30,7 @@ message GradeAnswerRequest {
   // AI 输出的 JSON Schema (用于保证输出结构化)
   // 默认情况下，后端会根据 GradeAnswerResponse 的结构要求 AI 返回
   optional string json_schema = 6;
+  repeated GradeImage images = 7;
 }
 
 // 自动评分响应
@@ -38,4 +44,5 @@ message GradeAnswerResponse {
   int32 completion_tokens = 5;
   int32 total_tokens = 6;
   string model = 7;
+  int32 images_used = 8;
 }

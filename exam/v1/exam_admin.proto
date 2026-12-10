@@ -9,6 +9,16 @@ import "google/api/annotations.proto";
 import "google/protobuf/empty.proto";
 
 service ExamAdminService {
+  rpc PreviewExamCatalogPaper(GetPaperRequest) returns (GetPaperResponse) {
+    option (google.api.http) = { get: "/v1/exam/admin/papers/{paper_id}/preview" };
+  }
+  rpc ListExamCatalogPapers(ListExamCatalogPapersRequest) returns (ListExamCatalogPapersResponse) {
+    option (google.api.http) = { get: "/v1/exam/admin/papers" };
+  }
+  rpc UpdateExamCatalogPaper(UpdateExamCatalogPaperRequest) returns (google.protobuf.Empty) {
+    option (google.api.http) = { patch: "/v1/exam/admin/papers/{paper_id}" body: "*" };
+  }
+
   // Read-only student lookup for exam audiences; never grants account administration.
   rpc SearchExamCandidateUsers(SearchExamCandidateUsersRequest) returns (SearchExamCandidateUsersResponse) {
     option (google.api.http) = { get: "/v1/exam/admin/candidate-users" };
@@ -407,4 +417,49 @@ message ExamCandidateUser {
 }
 message SearchExamCandidateUsersResponse {
   repeated ExamCandidateUser users = 1;
+}
+
+message ListExamCatalogPapersRequest {
+  int64 category_id = 1;
+  string subject = 2;
+  string level = 3;
+  string query = 4;
+  int32 page = 5;
+  int32 page_size = 6;
+  bool published_catalog = 7;
+  // Include drafts and archived papers in the administrator catalog view.
+  bool manage_catalog = 8;
+}
+
+message ExamCatalogPaper {
+  PaperSummary paper = 1;
+  int64 category_id = 2;
+  string status = 3;
+  int32 sort_order = 4;
+  bool catalog_hidden = 5;
+  string code = 6;
+  string owner_name = 7;
+  bool owned_by_viewer = 8;
+}
+
+message ListExamCatalogPapersResponse {
+  repeated ExamCatalogPaper papers = 1;
+  Pagination pagination = 2;
+}
+
+message UpdateExamCatalogPaperRequest {
+  int64 paper_id = 1;
+  int64 category_id = 2;
+  string status = 3;
+  int32 sort_order = 4;
+  bool catalog_hidden = 5;
+  optional string subject = 6;
+  optional string level = 7;
+  PaperSettings exam_settings = 8;
+  optional int32 duration = 9;
+  SectionDurations section_durations = 10;
+  bool sort_only = 11;
+  // Update only classification and publication fields as a catalog administrator.
+  bool placement_only = 12;
+  optional int32 placement_sort_order = 13;
 }
