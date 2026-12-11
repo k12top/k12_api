@@ -464,4 +464,6 @@ message UpdateExamCatalogPaperRequest {
   // Update only classification and publication fields as a catalog administrator.
   bool placement_only = 12;
   optional int32 placement_sort_order = 13;
+  // Update the default title as the paper owner.
+  optional string title = 14;
 }
