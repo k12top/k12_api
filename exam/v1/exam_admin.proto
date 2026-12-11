@@ -429,6 +429,8 @@ message ListExamCatalogPapersRequest {
   bool published_catalog = 7;
   // Include drafts and archived papers in the administrator catalog view.
   bool manage_catalog = 8;
+  // Empty selects all states; unpublished includes every non-published paper.
+  string publication_status = 9;
 }
 
 message ExamCatalogPaper {
