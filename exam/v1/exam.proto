@@ -482,6 +482,7 @@ message GetSessionResponse {
   map<string, string> answers = 6;  // 已保存的答案
   PaperDetail paper = 7;
   optional int64 event_id = 8; // 统一考试场次；模拟考试为空
+  ExamSectionProgress section_progress = 9;
 }
 
 message GetUnfinishedSessionRequest {
@@ -605,8 +606,17 @@ message ReportBehaviorRequest {
   string data = 3;             // 附加数据 JSON
 }
 
+// Returned for a section_progress event. Data is the requested forward phase.
 message ReportBehaviorResponse {
   bool success = 1;
+  ExamSectionProgress section_progress = 2;
+}
+
+message ExamSectionProgress {
+  string phase = 1; // listening_review, reading, writing
+  int64 deadline = 2; // Unix seconds, assigned by Exam
+  bool listening_submitted = 3;
+  bool reading_submitted = 4;
 }
 
 // ========== 统一考试场次 ==========
