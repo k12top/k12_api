@@ -9,6 +9,12 @@ import "google/api/annotations.proto";
 import "google/protobuf/empty.proto";
 
 service ExamAdminService {
+  rpc ListManagedExamCategories(google.protobuf.Empty) returns (ListManagedExamCategoriesResponse) {
+    option (google.api.http) = { get: "/v1/exam/admin/categories" };
+  }
+  rpc SaveManagedExamCategory(ManagedExamCategory) returns (google.protobuf.Empty) {
+    option (google.api.http) = { post: "/v1/exam/admin/categories" body: "*" };
+  }
   rpc PreviewExamCatalogPaper(GetPaperRequest) returns (GetPaperResponse) {
     option (google.api.http) = { get: "/v1/exam/admin/papers/{paper_id}/preview" };
   }
@@ -466,4 +472,16 @@ message UpdateExamCatalogPaperRequest {
   optional int32 placement_sort_order = 13;
   // Update the default title as the paper owner.
   optional string title = 14;
+}
+
+message ManagedExamCategory {
+  int64 id = 1;
+  string code = 2;
+  string name = 3;
+  int32 sort_order = 4;
+  bool active = 5;
+}
+
+message ListManagedExamCategoriesResponse {
+  repeated ManagedExamCategory categories = 1;
 }
